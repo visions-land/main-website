@@ -390,8 +390,8 @@ zh = "藏品信息最后核对"
 #  THE COLLECTION  (data — newest acquisition first)
 #
 #  TO ADD A WORK: copy one whole [[works]] block, paste it directly below this
-#  comment so the newest sits first, and fill in the fields. `artist_url` and
-#  the `note` may be left empty. Dates are written YYYY-MM or YYYY-MM-DD.
+#  comment so the newest sits first, and fill in the fields. `artist_url`,
+#  `chapter_url` and the `note` may be left empty. Dates are written YYYY-MM or YYYY-MM-DD.
 #  `image` is a file in assets/ (resize it to ~1600px wide first: a camera
 #  original is 10+ MB) and `image_alt` describes it; both may be left out.
 #  The field labels above appear in all three languages automatically — you
@@ -405,6 +405,7 @@ title = "THEY (They Hear, Exchange, Yield)"
 artist = "Numero Cromatico"
 artist_url = "https://www.numerocromatico.com/"
 chapter = "II — I popoli del mare (2026)"
+chapter_url = "https://2026.visions.land"
 acquired = "2026-06"
 image = "2026-they.jpg"
 image_alt.en = "THEY installed at La Santissima: four screens on stands in a dark room, scrolling Italian text in green and orange."

@@ -450,7 +450,11 @@ def works_block(data: dict, res: Resolver, lang: str) -> str:
 
         chapter = str(work.get("chapter", "")).strip()
         if chapter:
-            meta.append((labels["chapter"], esc(chapter)))
+            # Chapter sites are Visions' own, so they open in the same tab, as
+            # they do on the chapters page.
+            url = str(work.get("chapter_url", "")).strip()
+            value = f'<a href="{esc(url)}">{esc(chapter)}</a>' if url else esc(chapter)
+            meta.append((labels["chapter"], value))
 
         acquired = str(work.get("acquired", "")).strip()
         if acquired:
