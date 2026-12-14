@@ -21,6 +21,18 @@
 
 <article class="card">
   <div class="card-content">
+    <h2 class="section-title">{{ page.news.heading }}</h2>
+
+    <div class="prose">
+      {{ page.news.intro }}
+    </div>
+
+    {{ block.news }}
+  </div>
+</article>
+
+<article class="card">
+  <div class="card-content">
     <h2 class="section-title">{{ contact.heading }}</h2>
 
     <dl class="contact-list">

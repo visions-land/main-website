@@ -66,41 +66,68 @@
 
               <ol class="work-list">
                 <li>
-                  <article class="work">
+                  <article class="work work--image">
                     <h2 class="work__title">THEY (They Hear, Exchange, Yield)</h2>
-                    <dl class="work__meta">
-                      <div class="work__row">
-                        <dt>Artista</dt>
-                        <dd><a href="https://www.numerocromatico.com/" target="_blank" rel="noopener noreferrer">Numero Cromatico</a></dd>
+                    <div class="work__body">
+                      <a class="work__zoom" href="../assets/2026-they.jpg">
+                        <img class="work__image" src="../assets/2026-they.jpg" alt="THEY allestita alla Santissima: quattro schermi su supporti in una stanza buia, con testi in italiano che scorrono in verde e arancione." loading="lazy" />
+                      </a>
+                      <div class="work__text">
+                        <dl class="work__meta">
+                          <div class="work__row">
+                            <dt>Artista</dt>
+                            <dd><a href="https://www.numerocromatico.com/" target="_blank" rel="noopener noreferrer">Numero Cromatico</a></dd>
+                          </div>
+                          <div class="work__row">
+                            <dt>Capitolo</dt>
+                            <dd>II — I popoli del mare (2026)</dd>
+                          </div>
+                          <div class="work__row">
+                            <dt>Acquisizione</dt>
+                            <dd><time datetime="2026-06">2026-06</time></dd>
+                          </div>
+                        </dl>
+                        <p class="work__note">Opera vincitrice del premio del Capitolo II. Presentata agli <a href="https://www.artdaysnapolicampania.com/">Art Days Napoli 2026</a>, dal 2 al 9 dicembre 2026.</p>
                       </div>
-                      <div class="work__row">
-                        <dt>Capitolo</dt>
-                        <dd>II — I popoli del mare (2026)</dd>
-                      </div>
-                      <div class="work__row">
-                        <dt>Acquisizione</dt>
-                        <dd><time datetime="2026-06">2026-06</time></dd>
-                      </div>
-                      <div class="work__row">
-                        <dt>Attualmente presso</dt>
-                        <dd>La Santissima, Napoli</dd>
-                      </div>
-                    </dl>
-                    <p class="work__note">Opera vincitrice del premio del Capitolo II. Presentata agli <a href="https://www.artdaysnapolicampania.com/">Art Days Napoli 2026</a>, dal 2 al 9 dicembre 2026.</p>
+                    </div>
                   </article>
                 </li>
               </ol>
 
-              <p class="note">Provenienza verificata: 2026-11</p>
+              <p class="note">Provenienza verificata: 2026-12-14</p>
 
               <a
                 href="mailto:collection@visions.land"
                 class="btn btn--primary btn--block"
               >
-                Scriveteci per un'opera
+                Scriveteci in merito a un'opera
               </a>
             </div>
           </article>
+
+          <dialog class="lightbox" id="lightbox" aria-label="La Collezione">
+            <img src="" alt="" />
+          </dialog>
+
+          <script>
+            (function () {
+              var box = document.getElementById("lightbox");
+              if (!box || !box.showModal) return;
+              var big = box.querySelector("img");
+              document.querySelectorAll(".work__zoom").forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                  event.preventDefault();
+                  var small = link.querySelector("img");
+                  big.src = link.href;
+                  big.alt = small ? small.alt : "";
+                  box.showModal();
+                });
+              });
+              box.addEventListener("click", function () {
+                box.close();
+              });
+            })();
+          </script>
         </main>
 
         <footer class="footer">

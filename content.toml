@@ -35,7 +35,7 @@ instagram_handle = "@visions.land"
 
 # Shown on the collection page. Bump this whenever you check that every
 # "currently held at" below is still true.
-provenance_reviewed = "2026-11"
+provenance_reviewed = "2026-12-14"
 
 # Optional hero image for the front page. Put a 1280x635 JPEG in assets/ and
 # name it here to switch the hero on; leave empty for no hero.
@@ -107,6 +107,133 @@ zh = '''
 我们开启一个<em>章节</em>：一个主题、一次征集、一个奖项、一场展览。</p>
 '''
 
+
+
+[page.index.news.heading]
+en = "News"
+it = "News"
+zh = "新闻"
+
+[page.index.news.intro]
+en = '''
+<p>What has been written about us, elsewhere.</p>
+'''
+it = '''
+<p>Quello che si è scritto di noi, altrove.</p>
+'''
+zh = '''
+<p>外界对我们的报道。</p>
+'''
+
+
+# =============================================================================
+#  THE PRESS  (data)
+#
+#  One block per STORY, not per clipping: four outlets covering one event is
+#  one row with four links, not four rows. The build sorts the stories, and
+#  the clippings inside each one, by date — newest first — and dates a story
+#  from its most recent clipping. So a new [[news.press]] can be pasted in
+#  anywhere and still land in the right place.
+#
+#  TO ADD COVERAGE of something already here: copy one [[news.press]] block
+#  into that story. For something new: copy a whole [[news]] block, title it,
+#  and give it at least one [[news.press]].
+#
+#  `title` is ours, so it is translated. `outlet` and `headline` are quoted
+#  from the press, so neither ever is. The headline is not printed — it
+#  becomes the link's accessible name, so that a reader hearing four links
+#  in a row can tell Exibart's piece from Artribune's.
+# =============================================================================
+
+[[news]]
+title.en = "Art Days 2026, Naples and Campania"
+title.it = "Art Days 2026, Napoli e Campania"
+title.zh = "2026 年 Art Days：那不勒斯与坎帕尼亚"
+
+[[news.press]]
+date = "2026-11-05"
+outlet = "Napolike"
+headline = "Art Days 2026 a Napoli: l'arte diffusa dal 2 al 9 dicembre"
+url = "https://www.napolike.it/art-days-2026-napoli-campania-ombre-azzurre"
+
+[[news.press]]
+date = "2026-11-05"
+outlet = "Small Zine"
+headline = "Art Days – Napoli Campania | VI edizione. Ombre azzurre, altissime"
+url = "https://www.smallzine.it/art-days-napoli-campania-vi-edizione-ombre-azzurre-altissime/"
+
+[[news.press]]
+date = "2026-11-04"
+outlet = "Artribune"
+headline = "A Napoli l'arte contemporanea entra in una storica fabbrica di cioccolato. Questo e molto altro nel programma degli Art Days 2026"
+url = "https://www.artribune.com/arti-visive/arte-contemporanea/2026/11/sesta-edizione-art-days-napoli-campania-guida/"
+
+[[news.press]]
+date = "2026-11-04"
+outlet = "Exibart"
+headline = "Art Days 2026: il programma della sesta edizione a Napoli e in Campania"
+url = "https://www.exibart.com/arte-contemporanea/le-ombre-azzurre-di-art-days-portano-larte-contemporanea-in-campania/"
+
+
+[[news]]
+title.en = "Numero Cromatico wins the Visions Prize"
+title.it = "Numero Cromatico vince il Visions Prize"
+title.zh = "Numero Cromatico 获得 Visions 奖"
+
+[[news.press]]
+date = "2026-06-13"
+outlet = "Exibart"
+headline = "Numero Cromatico vince il Visions Prize 2026 con un progetto tra arte e neuroscienze"
+url = "https://www.exibart.com/arte-contemporanea/numero-cromatico-vince-il-visions-prize-2026-con-un-progetto-tra-arte-e-neuroscienze/"
+
+
+[[news]]
+title.en = "The 2026 open call"
+title.it = "Il bando 2026"
+title.zh = "2026 年征集公告"
+
+[[news.press]]
+date = "2026-03-30"
+outlet = "Artribune"
+headline = "Lavorare nell'arte: opportunità da Fondazione Trossi-Uberti, Torino 2033, MIC e Galleria Raffaella Cortese"
+url = "https://www.artribune.com/jobs/2026/03/lavorare-arte-fondazione-trossi-uberti-torino-2033-mic-galleria-raffaella-cortese/"
+
+[[news.press]]
+date = "2026-03-26"
+outlet = "Exibart"
+headline = "Visions 2026: una nuova open call tra arte e trasformazioni tecnologiche"
+url = "https://www.exibart.com/bandi-e-concorsi/visions-2026-una-nuova-open-call-tra-arte-e-trasformazioni-tecnologiche/"
+
+
+[[news]]
+title.en = "NapulETH and Foresta di Cristallo"
+title.it = "NapulETH e Foresta di Cristallo"
+title.zh = "NapulETH 与 Foresta di Cristallo"
+
+[[news.press]]
+date = "2025-07-03"
+outlet = "Il Fatto Vesuviano"
+headline = "A Napoli arriva l'architettura del futuro"
+url = "https://www.ilfattovesuviano.it/2025/07/a-napoli-arriva-larchitettura-del-futuro"
+
+[[news.press]]
+date = "2025-07-01"
+outlet = "F-Mag"
+headline = "NapulETH Open Village 2025, Napoli si candida a capitale del tech mediterraneo"
+url = "https://www.fmag.it/2025/07/01/napuleth-open-village-2025-napoli-si-candida-a-capitale-del-tech-mediterraneo/"
+
+# An event listing rather than an article, so it carries no day.
+[[news.press]]
+date = "2025-07"
+outlet = "Exibart"
+headline = "Foresta di Cristallo"
+url = "https://www.exibart.com/evento-arte/foresta-di-cristallo/"
+
+[[news.press]]
+date = "2025-06-30"
+outlet = "Civita"
+headline = "NapulETH Visions"
+url = "https://www.civita.it/2025/06/30/napuleth-visions/"
 
 
 # =============================================================================
@@ -265,6 +392,8 @@ zh = "藏品信息最后核对"
 #  TO ADD A WORK: copy one whole [[works]] block, paste it directly below this
 #  comment so the newest sits first, and fill in the fields. `artist_url` and
 #  the `note` may be left empty. Dates are written YYYY-MM or YYYY-MM-DD.
+#  `image` is a file in assets/ (resize it to ~1600px wide first: a camera
+#  original is 10+ MB) and `image_alt` describes it; both may be left out.
 #  The field labels above appear in all three languages automatically — you
 #  never translate those.
 # =============================================================================
@@ -277,9 +406,13 @@ artist = "Numero Cromatico"
 artist_url = "https://www.numerocromatico.com/"
 chapter = "II — I popoli del mare (2026)"
 acquired = "2026-06"
-held.en = "La Santissima, Naples"
-held.it = "La Santissima, Napoli"
-held.zh = "La Santissima，那不勒斯"
+image = "2026-they.jpg"
+image_alt.en = "THEY installed at La Santissima: four screens on stands in a dark room, scrolling Italian text in green and orange."
+image_alt.it = "THEY allestita alla Santissima: quattro schermi su supporti in una stanza buia, con testi in italiano che scorrono in verde e arancione."
+image_alt.zh = "《THEY》在 La Santissima 的展陈：昏暗的房间里，四块立在支架上的屏幕滚动显示绿色与橙色的意大利语文字。"
+held.en = ""
+held.it = ""
+held.zh = ""
 note.en = '''Winner of the Chapter II prize. Presented at the
 <a href="https://www.artdaysnapolicampania.com/">2026 Napoli Art Days</a>,
 2&ndash;9 December 2026.'''
@@ -332,7 +465,7 @@ zh = "查看馆藏"
 
 [btn.acquisitions]
 en = "Write to us about a work"
-it = "Scriveteci per un'opera"
+it = "Scriveteci in merito a un'opera"
 zh = "就作品事宜联系我们"
 
 [btn.home]

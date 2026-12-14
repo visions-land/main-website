@@ -57,6 +57,9 @@ CJK_BREAK = re.compile(f"(?<=[{CJK_EDGE}])[ \t]*\n[ \t]*(?=[{CJK_EDGE}]*[{CJK}])
 
 HEX_COLOUR = re.compile(r"#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
 
+# A press item's date: the day is optional, because not every piece carries one.
+NEWS_DATE = re.compile(r"\d{4}-\d{2}(?:-\d{2})?")
+
 # Stands in for a block placeholder that resolved to nothing, so that tidy()
 # can drop the whole line instead of leaving a gap.
 DROP_LINE = "\x00"
@@ -114,7 +117,7 @@ def load() -> tuple[dict, tuple[str, ...], dict[str, dict]]:
     # by their own renderers, so neither is walked for translatable strings.
     translatable: dict[str, dict] = {}
     for key, child in data.items():
-        if key in ("site", "chapters", "works"):
+        if key in ("site", "chapters", "works", "news"):
             continue
         translatable.update(collect(child, langs, key))
 
@@ -353,6 +356,78 @@ def resolve_field(item: dict, field: str, lang: str, res: Resolver, label: str):
     return own
 
 
+def news_block(data: dict, res: Resolver, lang: str) -> str:
+    """The press list on the front page.
+
+    One row per story, not per clipping: four outlets covering one event is
+    one line with four links. Only the outlet and the date are printed — the
+    headlines are long Italian sentences, and four of them side by side say
+    the same thing four times. Each headline survives as the link's
+    accessible name, so a reader hearing "Exibart, Artribune, Napolike" still
+    learns which piece is which.
+
+    Sorting happens here rather than in content.toml: clippings sort inside
+    their story, stories sort by their most recent clipping, and a story is
+    dated from that clipping. An ISO date sorts correctly as a string, and a
+    missing day puts an undated piece after the same month's dated ones.
+    """
+    stories = []
+    for index, story in enumerate(data.get("news", [])):
+        press = story.get("press") or []
+        if not press:
+            raise BuildError(f"news[{index}]: a story needs at least one [[news.press]]")
+        for item in press:
+            date = str(item.get("date", "")).strip()
+            if not NEWS_DATE.fullmatch(date):
+                raise BuildError(
+                    f"news[{index}] {item.get('outlet', '?')}: {date!r} is not a date "
+                    f"such as 2026-11-05 or 2026-11"
+                )
+            if not str(item.get("url", "")).strip():
+                raise BuildError(f"news[{index}] {item.get('outlet', '?')}: needs a url")
+        press = sorted(press, key=lambda i: str(i.get("date", "")), reverse=True)
+        title = str(resolve_field(story, "title", lang, res, f"news[{index}].title") or "").strip()
+        if not title:
+            raise BuildError(f"news[{index}]: a story needs a title")
+        stories.append((press[0]["date"][:7], title, press))
+    stories.sort(key=lambda s: s[0], reverse=True)
+
+    def row(when: str, title: str, press: list) -> str:
+        links = []
+        for item in press:
+            outlet = str(item.get("outlet", "")).strip()
+            headline = str(item.get("headline", "")).strip()
+            if links:
+                links.append('<span class="news__sep" aria-hidden="true">/</span>')
+            # The visible text is the outlet; the headline is what a screen
+            # reader announces, which is the only way these links differ.
+            label = f' aria-label="{esc(outlet)}: {esc(headline)}"' if headline else ""
+            links.append(
+                f'<a href="{esc(str(item["url"]).strip())}" target="_blank" '
+                f'rel="noopener noreferrer"{label}>{esc(outlet)}</a>'
+            )
+        return (
+            "<li>\n"
+            '  <div class="news">\n'
+            '    <span class="news__head">\n'
+            f'      <span class="news__story">{esc(title)}</span>\n'
+            f'      <time class="news__when" datetime="{esc(when)}">{esc(when)}</time>\n'
+            "    </span>\n"
+            '    <span class="news__press">\n'
+            + "".join(f"      {link}\n" for link in links)
+            + "    </span>\n"
+            "  </div>\n"
+            "</li>"
+        )
+
+    body = "\n".join(row(*story) for story in stories)
+    return (
+        '<ul class="news-list">\n'
+        + "\n".join("  " + line for line in body.split("\n"))
+        + "\n</ul>"
+    )
+
+
 def works_block(data: dict, res: Resolver, lang: str) -> str:
     labels = {
         key: res.rendered(f"label.{key}", lang)
@@ -389,18 +464,40 @@ def works_block(data: dict, res: Resolver, lang: str) -> str:
 
         note = inline(str(resolve_field(work, "note", lang, res, f"works[{index}].note") or ""))
 
-        lines = ["<li>", '  <article class="work">']
-        lines.append(f'    <h2 class="work__title">{esc(work.get("title", ""))}</h2>')
+        text = []
         if meta:
-            lines.append('    <dl class="work__meta">')
+            text.append('<dl class="work__meta">')
             for label, value in meta:
-                lines.append('      <div class="work__row">')
-                lines.append(f"        <dt>{label}</dt>")
-                lines.append(f"        <dd>{value}</dd>")
-                lines.append("      </div>")
-            lines.append("    </dl>")
+                text.append('  <div class="work__row">')
+                text.append(f"    <dt>{label}</dt>")
+                text.append(f"    <dd>{value}</dd>")
+                text.append("  </div>")
+            text.append("</dl>")
         if note:
-            lines.append(f'    <p class="work__note">{note}</p>')
+            text.append(f'<p class="work__note">{note}</p>')
+
+        title = f'    <h2 class="work__title">{esc(work.get("title", ""))}</h2>'
+        image = str(work.get("image", "")).strip()
+        if image:
+            # The photo sits beside the text on wide screens. It links to the
+            # full file, so it still opens without JavaScript; the script in
+            # templates/collection.html turns the click into a lightbox.
+            alt = esc(
+                str(resolve_field(work, "image_alt", lang, res, f"works[{index}].image_alt") or "")
+            )
+            src = esc("../" * depth(lang) + "assets/" + image)
+            lines = ["<li>", '  <article class="work work--image">', title]
+            lines.append('    <div class="work__body">')
+            lines.append(f'      <a class="work__zoom" href="{src}">')
+            lines.append(f'        <img class="work__image" src="{src}" alt="{alt}" loading="lazy" />')
+            lines.append("      </a>")
+            lines.append('      <div class="work__text">')
+            lines += ["        " + line for line in text]
+            lines.append("      </div>")
+            lines.append("    </div>")
+        else:
+            lines = ["<li>", '  <article class="work">', title]
+            lines += ["    " + line for line in text]
         lines.append("  </article>")
         lines.append("</li>")
         rows.append("\n".join(lines))
@@ -506,6 +603,7 @@ def values_for(data: dict, res: Resolver, langs: tuple[str, ...], lang: str, pag
             "twitter_card": "summary_large_image" if str(site.get("hero", "")).strip() else "summary",
             "hero": hero_block(data, res, lang) if page == "index" else "",
             "block.chapters": chapters_block(data, res, lang) if page == "chapters" else "",
+            "block.news": news_block(data, res, lang) if page == "index" else "",
             "block.works": works_block(data, res, lang) if page == "collection" else "",
             "footer_back": ""
             if page == "index"
@@ -654,8 +752,12 @@ def build(bless: list[str] | None) -> bool:
         1
         for group in ("chapters", "works")
         for item in data.get(group, [])
-        for field in ("note", "held")
+        for field in ("note", "held", "image_alt")
         if isinstance(item.get(field), dict) and str(item[field].get("en", "")).strip()
+    ) + sum(
+        1
+        for item in data.get("news", [])
+        if isinstance(item.get("title"), dict) and str(item["title"].get("en", "")).strip()
     )
 
     print("  wrote " + "  ".join(written))
@@ -673,11 +775,16 @@ def build(bless: list[str] | None) -> bool:
                 marks[key] = fingerprint(entry.get("en"))
             for group in ("chapters", "works"):
                 for index, item in enumerate(data.get(group, [])):
-                    for field in ("note", "held"):
+                    for field in ("note", "held", "image_alt"):
                         if isinstance(item.get(field), dict):
                             key = f"{group}[{index}].{field}"
                             live.add(key)
                             marks[key] = fingerprint(item[field].get("en", ""))
+            for index, item in enumerate(data.get("news", [])):
+                if isinstance(item.get("title"), dict):
+                    key = f"news[{index}].title"
+                    live.add(key)
+                    marks[key] = fingerprint(item["title"].get("en", ""))
             # Forget strings that no longer exist, so the record does not
             # accumulate keys for copy that has since been deleted.
             for gone in set(marks) - live:

@@ -66,32 +66,35 @@
 
               <ol class="work-list">
                 <li>
-                  <article class="work">
+                  <article class="work work--image">
                     <h2 class="work__title">THEY (They Hear, Exchange, Yield)</h2>
-                    <dl class="work__meta">
-                      <div class="work__row">
-                        <dt>Artist</dt>
-                        <dd><a href="https://www.numerocromatico.com/" target="_blank" rel="noopener noreferrer">Numero Cromatico</a></dd>
+                    <div class="work__body">
+                      <a class="work__zoom" href="assets/2026-they.jpg">
+                        <img class="work__image" src="assets/2026-they.jpg" alt="THEY installed at La Santissima: four screens on stands in a dark room, scrolling Italian text in green and orange." loading="lazy" />
+                      </a>
+                      <div class="work__text">
+                        <dl class="work__meta">
+                          <div class="work__row">
+                            <dt>Artist</dt>
+                            <dd><a href="https://www.numerocromatico.com/" target="_blank" rel="noopener noreferrer">Numero Cromatico</a></dd>
+                          </div>
+                          <div class="work__row">
+                            <dt>Chapter</dt>
+                            <dd>II — I popoli del mare (2026)</dd>
+                          </div>
+                          <div class="work__row">
+                            <dt>Acquired</dt>
+                            <dd><time datetime="2026-06">2026-06</time></dd>
+                          </div>
+                        </dl>
+                        <p class="work__note">Winner of the Chapter II prize. Presented at the <a href="https://www.artdaysnapolicampania.com/">2026 Napoli Art Days</a>, 2&ndash;9 December 2026.</p>
                       </div>
-                      <div class="work__row">
-                        <dt>Chapter</dt>
-                        <dd>II — I popoli del mare (2026)</dd>
-                      </div>
-                      <div class="work__row">
-                        <dt>Acquired</dt>
-                        <dd><time datetime="2026-06">2026-06</time></dd>
-                      </div>
-                      <div class="work__row">
-                        <dt>Currently held at</dt>
-                        <dd>La Santissima, Naples</dd>
-                      </div>
-                    </dl>
-                    <p class="work__note">Winner of the Chapter II prize. Presented at the <a href="https://www.artdaysnapolicampania.com/">2026 Napoli Art Days</a>, 2&ndash;9 December 2026.</p>
+                    </div>
                   </article>
                 </li>
               </ol>
 
-              <p class="note">Provenance last reviewed: 2026-11</p>
+              <p class="note">Provenance last reviewed: 2026-12-14</p>
 
               <a
                 href="mailto:collection@visions.land"
@@ -101,6 +104,30 @@
               </a>
             </div>
           </article>
+
+          <dialog class="lightbox" id="lightbox" aria-label="The Collection">
+            <img src="" alt="" />
+          </dialog>
+
+          <script>
+            (function () {
+              var box = document.getElementById("lightbox");
+              if (!box || !box.showModal) return;
+              var big = box.querySelector("img");
+              document.querySelectorAll(".work__zoom").forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                  event.preventDefault();
+                  var small = link.querySelector("img");
+                  big.src = link.href;
+                  big.alt = small ? small.alt : "";
+                  box.showModal();
+                });
+              });
+              box.addEventListener("click", function () {
+                box.close();
+              });
+            })();
+          </script>
         </main>
 
         <footer class="footer">

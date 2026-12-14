@@ -64,32 +64,35 @@
 
               <ol class="work-list">
                 <li>
-                  <article class="work">
+                  <article class="work work--image">
                     <h2 class="work__title">THEY (They Hear, Exchange, Yield)</h2>
-                    <dl class="work__meta">
-                      <div class="work__row">
-                        <dt>艺术家</dt>
-                        <dd><a href="https://www.numerocromatico.com/" target="_blank" rel="noopener noreferrer">Numero Cromatico</a></dd>
+                    <div class="work__body">
+                      <a class="work__zoom" href="../assets/2026-they.jpg">
+                        <img class="work__image" src="../assets/2026-they.jpg" alt="《THEY》在 La Santissima 的展陈：昏暗的房间里，四块立在支架上的屏幕滚动显示绿色与橙色的意大利语文字。" loading="lazy" />
+                      </a>
+                      <div class="work__text">
+                        <dl class="work__meta">
+                          <div class="work__row">
+                            <dt>艺术家</dt>
+                            <dd><a href="https://www.numerocromatico.com/" target="_blank" rel="noopener noreferrer">Numero Cromatico</a></dd>
+                          </div>
+                          <div class="work__row">
+                            <dt>章节</dt>
+                            <dd>II — I popoli del mare (2026)</dd>
+                          </div>
+                          <div class="work__row">
+                            <dt>入藏时间</dt>
+                            <dd><time datetime="2026-06">2026-06</time></dd>
+                          </div>
+                        </dl>
+                        <p class="work__note">第二章奖项获奖作品，于 <a href="https://www.artdaysnapolicampania.com/">2026 年那不勒斯 Art Days</a> 展出，展期为 2026 年 12 月 2 日至 9 日。</p>
                       </div>
-                      <div class="work__row">
-                        <dt>章节</dt>
-                        <dd>II — I popoli del mare (2026)</dd>
-                      </div>
-                      <div class="work__row">
-                        <dt>入藏时间</dt>
-                        <dd><time datetime="2026-06">2026-06</time></dd>
-                      </div>
-                      <div class="work__row">
-                        <dt>现藏于</dt>
-                        <dd>La Santissima，那不勒斯</dd>
-                      </div>
-                    </dl>
-                    <p class="work__note">第二章奖项获奖作品，于 <a href="https://www.artdaysnapolicampania.com/">2026 年那不勒斯 Art Days</a> 展出，展期为 2026 年 12 月 2 日至 9 日。</p>
+                    </div>
                   </article>
                 </li>
               </ol>
 
-              <p class="note">藏品信息最后核对: 2026-11</p>
+              <p class="note">藏品信息最后核对: 2026-12-14</p>
 
               <a
                 href="mailto:collection@visions.land"
@@ -99,6 +102,30 @@
               </a>
             </div>
           </article>
+
+          <dialog class="lightbox" id="lightbox" aria-label="馆藏">
+            <img src="" alt="" />
+          </dialog>
+
+          <script>
+            (function () {
+              var box = document.getElementById("lightbox");
+              if (!box || !box.showModal) return;
+              var big = box.querySelector("img");
+              document.querySelectorAll(".work__zoom").forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                  event.preventDefault();
+                  var small = link.querySelector("img");
+                  big.src = link.href;
+                  big.alt = small ? small.alt : "";
+                  box.showModal();
+                });
+              });
+              box.addEventListener("click", function () {
+                box.close();
+              });
+            })();
+          </script>
         </main>
 
         <footer class="footer">

@@ -520,6 +520,87 @@ code {
   color: var(--muted-foreground);
 }
 
+/* ---------- the press ----------
+
+   One row per story, so the list stays short enough to sit on the front page
+   without becoming the front page. A hairline between rows rather than a box
+   around each: .chapter is a destination and earns its border, a press
+   clipping is a footnote.
+
+   The outlet names are quoted from the press, so they stay in their original
+   language on all three pages — which is why none of them appears in the
+   Chinese typography block below. */
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.news {
+  display: block;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.news-list > li:first-child .news {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Story on the left, date right against the margin, stacking on a narrow
+   card rather than letting a long title collide with the date. */
+.news__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.news__story {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.news__when {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+/* The outlets are the links. Each carries its headline as an accessible
+   name, since the visible text alone cannot tell two Exibart pieces apart. */
+.news__press {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin-top: 0.4375rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+
+.news__press a {
+  text-decoration: none;
+  color: var(--muted-foreground);
+  transition: color 0.15s ease-in-out;
+}
+
+.news__press a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.news__sep {
+  opacity: 0.4;
+}
+
 /* ---------- the collection ---------- */
 
 .work-list {
@@ -553,7 +634,7 @@ code {
   flex-direction: column;
   gap: 0.375rem;
   margin-top: 0.75rem;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .work__row {
@@ -563,9 +644,9 @@ code {
 }
 
 .work__meta dt {
-  flex: 0 0 9rem;
+  flex: 0 0 7.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted-foreground);
@@ -573,14 +654,85 @@ code {
 }
 
 .work__meta dd {
-  flex: 1 1 12rem;
+  flex: 1 1 10rem;
 }
 
 .work__note {
   margin-top: 0.75rem;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--muted-foreground);
   text-align: left;
+}
+
+/* A work with a photo: the photo sits right under the title, full width.
+   From 768px up it moves to the right of the text, centred on it vertically.
+   12rem leaves the text column ~22rem in the 42rem card, which keeps each
+   field (7.5rem) and its value (10rem) on one line. */
+.work__zoom {
+  display: block;
+  margin-top: 0.75rem;
+  cursor: zoom-in;
+}
+
+@media (min-width: 768px) {
+  .work__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    grid-template-areas: "text image";
+    gap: 1.25rem;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
+  .work__text {
+    grid-area: text;
+  }
+
+  /* The grid owns the gap below the title, so neither column carries a top
+     margin of its own and both centre on the same box. */
+  .work__text > :first-child,
+  .work__zoom {
+    margin-top: 0;
+  }
+
+  .work__zoom {
+    grid-area: image;
+  }
+}
+
+.work__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.88);
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 /* ---------- contacts ---------- */

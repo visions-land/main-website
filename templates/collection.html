@@ -22,3 +22,27 @@
     </a>
   </div>
 </article>
+
+<dialog class="lightbox" id="lightbox" aria-label="{{ page.heading }}">
+  <img src="" alt="" />
+</dialog>
+
+<script>
+  (function () {
+    var box = document.getElementById("lightbox");
+    if (!box || !box.showModal) return;
+    var big = box.querySelector("img");
+    document.querySelectorAll(".work__zoom").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var small = link.querySelector("img");
+        big.src = link.href;
+        big.alt = small ? small.alt : "";
+        box.showModal();
+      });
+    });
+    box.addEventListener("click", function () {
+      box.close();
+    });
+  })();
+</script>
